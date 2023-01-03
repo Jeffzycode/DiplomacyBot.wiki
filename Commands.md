@@ -6,9 +6,7 @@ The bot's prefix is `~`, and a space must separate each argument. Note that the 
 
 For a general guide on how to use the bot, go to the **Setting Up** page in the right directory.
 
-----
-
-### General
+## General
 
 **`~delete-roles @ROLE1 @ROLE2 ...`**
 
@@ -46,9 +44,7 @@ Displays some basic info about the given channel, such as if it is a diplomatic 
 
 Displays some stats about the server in general.
 
----
-
-### Diplomacy
+## Diplomacy
 
 **`~set-country-roles @ROLE1 @ROLE2 ...`**
 
@@ -98,9 +94,7 @@ Diplomacy channels archived using `~archive-channel` will be sent to the same ca
 
 Archives a diplomacy channel. The channel will be set to private, and the channel will be moved to the designated archive category if it exists.
 
----
-
-### Treaties
+## Treaties
 
 **`~make-treaty <TITLE:OPTIONAL>`**
 
