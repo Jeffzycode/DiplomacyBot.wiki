@@ -28,6 +28,24 @@ Deletes the provided channels.
 
 Pings the bot. Useful for finding when the bot is offline.
 
+**`~role-info @ROLE`**
+
+**Permissions Required:** `None`
+
+Displays some basic info about the given role, such as if it is a country role or not.
+
+**`~channel-info #CHANNEL`**
+
+**Permissions Required:** `None`
+
+Displays some basic info about the given channel, such as if it is a diplomatic channel or not.
+
+**`~server-info`**
+
+**Permissions Required:** `None`
+
+Displays some stats about the server in general.
+
 ---
 
 ### Diplomacy
