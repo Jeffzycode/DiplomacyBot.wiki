@@ -93,9 +93,11 @@ BOT_NAME = What you want the bot to refer to itself as.
 
 You may have noticed a few restricted commands in the `DMCommands` folder. Though the bot is designed to keep real-time data from the servers in sync with the data it stores in the database, the databases could sometimes become out of sync with servers, which could be a factor behind `Critical Error` being returned. To run a full synchronization check, DM the bot the following command: `~force-sync-cycle`.
 
-If you are curious as to how data is synchronized, entries stored in various tables in the database will point to other entries that it is related to, so that data can be easily accessed and verified.
+If you are curious as to how data is synchronized, entries stored in various tables in the database will point to other entries that it is related to, so that data can be easily accessed and verified. A map of these pointers can be found below.
 
 ![image](https://user-images.githubusercontent.com/80059336/210660701-1a2c3f8e-2048-4bb7-a75a-16ba1c5da478.png)
+
+The arrow pointing from `treaties` to `countryRoles` is highlighted in red as it is never synced. This is to prevent treaties from breaking after participating roles are deleted.
 
 When a `~force-sync-cycle` is called, the bot will perform three checks. The first check is called **syncAllServers**, which syncs discord itself with the `servers` database, and its pointers to other databases. First, it iterates through each entry in the `servers` table, checking if it is still a member of the given server, and deleting entries for servers that it is no longer a part of. Then, it iterates through each server it is a part of, creating entries in the `servers` table that haven't been created. Next, for each country role and diplomacy channel in the `servers` table, the bot checks if there exists a corresponding role and channel in the discord server: if there does not, the corresponding entry is purged from the `countryRoles` and `diploChannels` database if they exist. The bot will also check that the list of country roles, diplomacy channels, and treaties recorded in the server's entry in the `servers ` database exist in the other three databases, deleting records if necessary. This is the slowest check of the three.
 
