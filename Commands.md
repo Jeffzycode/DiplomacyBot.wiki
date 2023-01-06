@@ -64,7 +64,7 @@ Sets each of the mentioned roles as non-Country roles. Note that this will not r
 
 Creates a diplomacy channel with the given name (without the `<>`) with the given roles. All provided roles must be countries (see `~set-country-roles`), and the channel name may include spaces but may not exceed 100 characters.
 
-**`~set-diplo-category #CHILD` or ~set-diplo-category <CATEGORY_ID>`**
+**`~set-diplo-category #CHILD` or `~set-diplo-category <CATEGORY_ID>`**
 
 **Permissions Required:** `ManageChannels`
 
