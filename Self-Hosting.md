@@ -95,7 +95,7 @@ You may have noticed a few restricted commands in the `DMCommands` folder. Thoug
 
 If you are curious as to how data is synchronized, entries stored in various tables in the database will point to other entries that it is related to, so that data can be easily accessed and verified. A map of these pointers can be found below.
 
-![image](https://user-images.githubusercontent.com/80059336/210660701-1a2c3f8e-2048-4bb7-a75a-16ba1c5da478.png)
+![image](https://user-images.githubusercontent.com/80059336/211053983-2afca80b-9552-46d7-bffa-d1d5a4efd8c6.png)
 
 The arrow pointing from `treaties` to `countryRoles` is highlighted in red as it is never synced. This is to prevent treaties from breaking after participating roles are deleted.
 
