@@ -44,7 +44,31 @@ Displays some basic info about the given channel, such as if it is a diplomatic 
 
 Displays some stats about the server in general.
 
-## Diplomacy
+## Server Setup
+
+**`~make-country-role <ROLE_NAME> <#RRGGBB:OPTIONAL>`**
+
+**Permissions Required:** `ManageRoles`
+
+Creates a role of the desired color (if supplied) and sets it as a country role. The color must be a hex color code in the form `#RRGGBB`. If no color is provided, a random color is used.
+
+**`~make-channel <CHANNEL_NAME> @ROLE1:OPTIONAL @ROLE2:OPTIONAL ...`**
+
+**Permissions Required:** `ManageRoles, ManageChannels`
+
+Creates a channel with the supplied name. If roles are provided, the channel is restricted to the supplied roles. Otherwise, the channel is public.
+
+**`~set-role-color @ROLE <##RRGGBB>`**
+
+**Permissions Required:** `ManageRoles`
+
+Sets the mentioned role's color to the color corresponding to the supplied hex color code. The hex color code must be in the form `#RRGGBB`.
+
+**`~set-parent #CHANNEL <CATEGORY_ID>` OR `~set-parent #CHANNEL #CHILD`**
+
+**Permissions Required:** `ManageChannels`
+
+Changes the channel's parent category to the category whose ID was supplied, or the parent of the supplied channel. To get the ID of a category, use Discord Developer Mode, right-click the desired category and click `Copy ID`.
 
 **`~set-country-roles @ROLE1 @ROLE2 ...`**
 
@@ -58,17 +82,31 @@ Sets each of the mentioned roles as Country roles. This needs to be done before 
 
 Sets each of the mentioned roles as non-Country roles. Note that this will not remove the roles' permissions in existing diplomacy channels.
 
-**`~make-diplo <CHANNEL_NAME> @ROLE1 @ROLE2 ...`**
+**`~set-treaty-channel #CHANNEL`**
 
-**Permissions Required:** `ManageRoles, ManageChannels`
+**Permissions Required:** `ManageChannels`
 
-Creates a diplomacy channel with the given name (without the `<>`) with the given roles. All provided roles must be countries (see `~set-country-roles`), and the channel name may include spaces but may not exceed 100 characters.
+Sets the channel where the bot will post treaties to the supplied channel.
 
 **`~set-diplo-category #CHILD` or `~set-diplo-category <CATEGORY_ID>`**
 
 **Permissions Required:** `ManageChannels`
 
 All future diplomacy channels will be created under the same category as the provided Child channel, or all future diplomacy channels will be created under the category with the given ID. To get the ID of a category, use Discord Developer Mode, right-click the desired category and click `Copy ID`.
+
+**`~set-archive-category #CHILD` or `~set-archive-category <CATEGORY_ID>`**
+
+**Permissions Required:** `ManageChannels`
+
+Diplomacy channels archived using `~archive-channel` will be sent to the same category as the provided Child channel, or the category with the given ID. To get the ID of a category, use Discord Developer Mode, right-click the desired category and click `Copy ID`.
+
+## Diplomacy
+
+**`~make-diplo <CHANNEL_NAME> @ROLE1 @ROLE2 ...`**
+
+**Permissions Required:** `ManageRoles, ManageChannels`
+
+Creates a diplomacy channel with the given name (without the `<>`) with the given roles. All provided roles must be countries (see `~set-country-roles`), and the channel name may include spaces but may not exceed 100 characters.
 
 **`~force-add @ROLE #CHANNEL`**
 
@@ -81,12 +119,6 @@ Adds the provided role to the provided diplomacy channel. The provided role must
 **Permissions Required:** `ManageChannels, ManageRoles`
 
 Removes the provided role from the provided diplomacy channel. The provided role must be a country role, and the provided channel must be a channel created using the `~make-diplo` command. The provided role will also be denied access from the diplomacy channel.
-
-**`~set-archive-category #CHILD` or `~set-archive-category <CATEGORY_ID>`**
-
-**Permissions Required:** `ManageChannels`
-
-Diplomacy channels archived using `~archive-channel` will be sent to the same category as the provided Child channel, or the category with the given ID. To get the ID of a category, use Discord Developer Mode, right-click the desired category and click `Copy ID`.
 
 **`archive-channel #CHANNEL`**
 
