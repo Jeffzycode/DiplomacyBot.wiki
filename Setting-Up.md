@@ -4,9 +4,13 @@ Here's a brief run-down on how to set up DiplomacyBot.
 
 Here are a few things you'd do after inviting the bot.
 
-### (1) Set Country Roles
+### (1) Server Setup and Set Country Roles
 
-The bot can only make diplomacy channels for roles labeled as "countries". This is to ease the stress on the information stored in the database. Thus, one of the first things you should do is use the `~set-country-roles` command on all of the roles that will need diplomacy channels sometime in the future. Note that this command can take multiple roles at once.
+The bot can only make diplomacy channels for roles labeled as "countries". This is to ease the stress on the information stored in the database. If you have already made roles meant for countries, one of the first things you should do is use the `~set-country-roles` command on all of the roles that will need diplomacy channels sometime in the future. Note that this command can take multiple roles at once.
+
+If you are still setting up roles in the server, the `~make-country-role` can help you make roles while simultaneously labeling them as "country roles", thus allowing you to use the `~make-diplo` command on them in the future.
+
+You can also use the `~make-channel` command to help quickly set up private/public channels for your server's use. **Note that channels made using `~make-channel` are not "diplomatic" channels: you will not be able to use treaty commands in them!**
 
 ### (2) Set a Treaty Output Channel
 
